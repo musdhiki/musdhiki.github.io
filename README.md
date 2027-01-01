@@ -1,33 +1,49 @@
-# **musdhiki.github.io**
+# `musdhiki.github.io`
 
-&#x20;BERKAS
+\<p align="center">   \<img src="[https://img.shields.io/badge/STATUS-ACTIVE-00C853?style=for-the-badge](https://img.shields.io/badge/STATUS-ACTIVE-00C853?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/PLATFORM-GITHUB-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/PLATFORM-GITHUB-181717?style=for-the-badge\&logo=github)" /> \</p>
 
-**ayam**
+---
 
-3209100605120001
+## 📁 BERKAS
 
-&#x20;Copy
+\<p align="center">   \<a href="[https://drive.proton.me/urls/WXKRVVVF8M#VaNP1FmECla8](https://drive.proton.me/urls/WXKRVVVF8M#VaNP1FmECla8)">     \<img src="[https://img.shields.io/badge/OPEN_URL-7C3AED?style=for-the-badge&logo=protondrive&logoColor=white](https://img.shields.io/badge/OPEN_URL-7C3AED?style=for-the-badge\&logo=protondrive\&logoColor=white)" />   \</a> \</p>
 
-**bebek**
+---
 
-3209102204730002
+## 🐔 AYAM
 
-&#x20;Copy
+```text
+[ISI DATA DI SINI]
+```
 
-**kadal**
+## 🦆 BEBEK
 
-197304222025211031
+```text
+[ISI DATA DI SINI]
+```
 
-&#x20;Copy
+## 🦎 KADAL
 
-**user 1**
+```text
+[ISI DATA DI SINI]
+```
 
-Musdhikidi1973!
+---
 
-&#x20;Copy
+## 👤 USER 1
 
-**user 2**
+```text
+[ISI USER 1 DI SINI]
+```
 
-@Musdhiki220473
+## 👤 USER 2
 
-&#x20;Copy
+```text
+[ISI USER 2 DI SINI]
+```
+
+---
+
+\<p align="center">
+&#x20; \<sub>© 2027 MUSDHIKI • All Rights Reserved\</sub>
+\</p>
