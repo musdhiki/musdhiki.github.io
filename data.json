@@ -1,0 +1,22 @@
+{
+  "menu": [
+    { "judul": "PDF24", "url": "https://tools.pdf24.org/en/all-tools" },
+    { "judul": "TinyWow", "url": "https://tinywow.com/" },
+    { "judul": "Tulisan Tangan", "url": "https://10015.io/tools/text-to-handwriting-converter" },
+    { "judul": "WhatsApp", "url": "https://web.whatsapp.com/" },
+    { "judul": "Gmail", "url": "https://mail.google.com/" },
+    { "judul": "Drive", "url": "https://drive.google.com/drive/" },
+    { "judul": "Gemini", "url": "https://gemini.google.com/" },
+    { "judul": "Google", "url": "https://www.google.com/" },
+    { "judul": "TikTok", "url": "https://www.tiktok.com/id-ID/" },
+    { "judul": "YouTube", "url": "https://www.youtube.com/" }
+  ],
+  "konten": [
+    { "judul": "BERKAS", "isi": "https://drive.proton.me/urls/WXKRVVVF8M#VaNP1FmECla8", "aksi": "buka", "tag": ["dokumen", "file"] },
+    { "judul": "AYAM", "isi": "3209100605120001", "aksi": "salin", "tag": [] },
+    { "judul": "BEBEK", "isi": "3209102204730002", "aksi": "salin", "tag": [] },
+    { "judul": "KADAL", "isi": "197304222025211031", "aksi": "salin", "tag": [] },
+    { "judul": "User 1", "isi": "Musdhikidi1973!", "aksi": "salin", "tag": [] },
+    { "judul": "User 2", "isi": "@Musdhiki220473", "aksi": "salin", "tag": [] }
+  ]
+}
