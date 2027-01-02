@@ -1,0 +1,53 @@
+{
+  "diperbarui": "2 Jan 2027",
+  "konten": [
+    {
+      "judul": "BERKAS",
+      "isi": "https://drive.proton.me/urls/WXKRVVVF8M#VaNP1FmECla8",
+      "aksi": "buka",
+      "tag": ["dokumen","scasn", "casn","sk"]
+    },
+    {
+      "judul": "KK",
+      "isi": "3209100605120001",
+      "aksi": "salin",
+      "tag": ["kartu keluarga","keluarga","no kk"]
+    },
+    {
+      "judul": "NIK",
+      "isi": "3209102204730002",
+      "aksi": "salin",
+      "tag": ["ktp","kartu ktp", "Kartu Tanda Penduduk"]
+    },
+    {
+      "judul": "NIP",
+      "isi": "197304222025211031",
+      "aksi": "salin",
+      "tag": ["Nomor Induk Pegawai","Nomor Induk"]
+    },
+    {
+      "judul": "Password 1",
+      "isi": "Musdhikidi1973!",
+      "aksi": "salin",
+      "tag": []
+    },
+    {
+      "judul": "Password 2",
+      "isi": "@Musdhiki220473",
+      "aksi": "salin",
+      "tag": []
+    },
+    {
+      "judul": "email",
+      "isi": "musdhiki1@gmail.com",
+      "aksi": "salin",
+      "tag": ["gmail"]
+    },
+    {
+      "judul": "email",
+      "isi": "musdhiki22@gmail.com",
+      "aksi": "salin",
+      "tag": ["gmail"]
+    }
+  ]
+}
