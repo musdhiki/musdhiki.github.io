@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id" translate="no" class="notranslate">
+
+<head> 
+<meta charset="utf-8">
+<meta name="google"
+content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>musdhiki.github.io</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' fill='white' stroke='black' stroke-width='2'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='21' font-weight='bold' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+
+<style>
+  :root { color-scheme: light dark; }
+
+  *, *::before, *::after { box-sizing: border-box;}
+
+  body {
+    font-family: "Times New Roman", Times, serif;
+    line-height: 1.4;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 8px 16px 50vh;
+    background: Canvas;
+    color: CanvasText;
+  }
+  
+
+button, a {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  
+  /* Mencegah seleksi teks/elemen di berbagai browser */
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+
+-webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;
+
+  /* Mencegah gambar diseret (drag) */
+  -webkit-user-drag: none;
+}
+
+  h1 { text-align: center; font-size: 1.8rem; margin: 16px 0; }
+  h2 { font-size: 1.3rem; margin: 0 0 8px; }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 16px;
+    line-height: 2;
+  }
+
+  #cari-bar {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: Canvas;
+    padding: 10px 0;
+    border-bottom: 1px solid GrayText;
+  }
+
+  .baris { display: flex; align-items: center; gap: 8px; }
+
+  input, button { font: 16px "Times New Roman", Times, serif; min-height: 36px; }
+
+  input { flex: 1; min-width: 0; padding-left: 10px;}
+
+  button { min-width: 48px; flex-shrink: 0; cursor: pointer; }
+  button:disabled { cursor: default; }
+
+  #navigasi { margin-top: 8px; }
+  #info { margin-right: auto; }
+
+  section {
+    padding: 20px 0;
+    border-bottom: 1px solid GrayText;
+    scroll-margin-top: 110px;
+  }
+
+  .konten { justify-content: space-between; }
+  .konten > :first-child { min-width: 0; overflow-wrap: anywhere; }
+
+  mark { background: none; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  mark.aktif { text-decoration-thickness: 4px; }
+
+  footer { padding-top: 12px; text-align: center; font-size: 0.8rem; color: GrayText; }
+</style>
+</head>
+
+<body>
+<h1>musdhiki.github.io</h1>
+<nav aria-label="Akses cepat">
+  <a href="https://tools.pdf24.org/en/all-tools" target="_blank" rel="noopener noreferrer">PDF24</a>
+  <a href="https://tinywow.com/" target="_blank" rel="noopener noreferrer">TinyWow</a>
+  <a href="https://10015.io/tools/text-to-handwriting-converter" target="_blank" rel="noopener noreferrer">Notepad</a>
+  <a href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  <a href="https://mail.google.com/" target="_blank" rel="noopener noreferrer">Gmail</a>
+  <a href="https://drive.google.com/drive/" target="_blank" rel="noopener noreferrer">Drive</a>
+  <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini</a>
+  <a href="https://www.google.com/" target="_blank" rel="noopener noreferrer">Lens</a>
+  <a href="https://www.tiktok.com/id-ID/" target="_blank" rel="noopener noreferrer">TikTok</a>
+  <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a>
+</nav>
+
+<div id="cari-bar">
+  <form id="form" class="baris" role="search">
+    <input id="q" type="text" placeholder="Cari..." aria-label="Cari" autocomplete="off" enterkeyhint="search">
+    <button type="button" id="hapus" aria-label="Hapus pencarian">X</button>
+    <button type="submit">Cari</button>
+  </form>
+  <div id="navigasi" class="baris">
+    <span id="info" aria-live="polite"></span>
+    <button type="button" id="atas" aria-label="Hasil sebelumnya" disabled>&#9650;</button>
+    <button type="button" id="bawah" aria-label="Hasil berikutnya" disabled>&#9660;</button>
+  </div>
+</div>
+
+<main id="daftar"></main>
+<footer id="diperbarui"></footer>
+
+<script>
+/* Isi konten ada di file data.json (satu folder dengan index.html). */
+const SUMBER_DATA = 'data.json';
+
+const $ = id => document.getElementById(id);
+
+function buat(tag, properti = {}, ...anak) {
+  const el = Object.assign(document.createElement(tag), properti);
+  el.append(...anak);
+  return el;
+}
+
+const kartu = [];    // { section, target, tag } tiap konten
+let hasil = [];
+let posisi = 0;
+let sudahGulir = false;
+
+// d. abaikan huruf besar/kecil dan spasi saat mencocokkan tag
+const rapikan = teks => String(teks).toLowerCase().replace(/\s+/g, '');
+
+async function salin(teks) {
+  try {
+    await navigator.clipboard.writeText(teks);
+    return true;
+  } catch {
+    const area = buat('textarea', { value: teks });
+    document.body.append(area);
+    area.select();
+    const berhasil = document.execCommand('copy');
+    area.remove();
+    return berhasil;
+  }
+}
+
+function buatTombol({ isi, aksi }) {
+  const label = aksi === 'buka' ? 'Buka URL' : 'Salin';
+  const tombol = buat('button', { type: 'button', textContent: label });
+
+  tombol.onclick = async () => {
+    if (aksi === 'buka') {
+      window.open(isi, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    // kedip: teks hilang sekejap lalu muncul lagi, tanpa menggeser elemen lain
+    if (await salin(isi)) {
+      tombol.previousElementSibling.animate({ opacity: [0, 0] }, 100);
+    }
+  };
+
+  return tombol;
+}
+
+function tampilkanKonten(data) {
+  data.forEach(item => {
+    const alamatAman = item.aksi === 'buka' && /^https?:\/\//i.test(item.isi);
+    const aksi = alamatAman ? 'buka' : 'salin';
+
+    const judul = buat('h2', { textContent: item.judul });
+    const teks = alamatAman
+      ? buat('a', { href: item.isi, target: '_blank', rel: 'noopener noreferrer', textContent: item.isi })
+      : buat('span', { textContent: item.isi });
+
+    const section = buat('section', {},
+      judul,
+      buat('div', { className: 'baris konten' }, teks, buatTombol({ isi: item.isi, aksi }))
+    );
+    $('daftar').append(section);
+
+    kartu.push({
+      section,
+      target: [judul, teks].map(el => ({ el, teks: el.textContent })),
+      tag: [].concat(item.tag ?? []).map(rapikan)
+    });
+  });
+}
+
+async function muatData() {
+  $('daftar').textContent = 'Memuat...';
+  try {
+    const respons = await fetch(SUMBER_DATA, { cache: 'no-cache' });
+    if (!respons.ok) throw new Error(`HTTP ${respons.status}`);
+    const data = await respons.json();
+    $('daftar').textContent = '';
+    tampilkanKonten(Array.isArray(data) ? data : data.konten);
+    $('diperbarui').textContent = data.diperbarui ? `Diperbarui ${data.diperbarui}` : '';
+    cari();   // jika sudah mengetik sebelum data selesai dimuat
+  } catch (galat) {
+    $('daftar').textContent = `Gagal memuat ${SUMBER_DATA}: ${galat.message}`;
+  }
+}
+
+function cari() {
+  const kata = $('q').value.trim().toLowerCase();
+  const kunci = rapikan(kata);
+  hasil = [];
+
+  for (const { section, target, tag } of kartu) {
+    const sebelum = hasil.length;
+
+    for (const { el, teks } of target) {
+      const kecil = teks.toLowerCase();
+      let awal = 0;
+      let i = kata ? kecil.indexOf(kata) : -1;
+      el.textContent = '';
+
+      while (i !== -1) {
+        const tanda = buat('mark', { textContent: teks.slice(i, i + kata.length) });
+        el.append(teks.slice(awal, i), tanda);
+        hasil.push(tanda);
+        awal = i + kata.length;
+        i = kecil.indexOf(kata, awal);
+      }
+
+      el.append(teks.slice(awal));
+    }
+
+    // tag harus sama lengkap, bukan sebagian
+    if (kunci && hasil.length === sebelum && tag.includes(kunci)) {
+      hasil.push(section);
+    }
+  }
+
+  posisi = 0;
+  sudahGulir = false;
+  perbarui();
+}
+
+// a. tidak ada gulir otomatis di sini
+function perbarui() {
+  hasil.forEach((el, i) => el.classList.toggle('aktif', i === posisi));
+  $('atas').disabled = $('bawah').disabled = !hasil.length;
+
+  $('info').textContent = !$('q').value.trim() ? ''
+    : hasil.length ? `${posisi + 1} / ${hasil.length}`
+    : 'Tidak ditemukan';
+}
+
+function geser(langkah) {
+  if (!hasil.length) return;
+  // tekan pertama (maju) langsung menuju hasil pertama
+  if (sudahGulir || langkah < 0) {
+    posisi = (posisi + langkah + hasil.length) % hasil.length;
+  }
+  sudahGulir = true;
+  perbarui();
+  hasil[posisi].closest('section').scrollIntoView({ behavior: 'smooth' });
+}
+
+$('q').addEventListener('input', cari);
+$('q').addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    geser(e.shiftKey ? -1 : 1);
+  }
+});
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  geser(1);
+  $('q').blur();
+});
+$('hapus').onclick = () => {
+  $('q').value = '';
+  cari();
+  $('q').focus();
+};
+$('atas').onclick = () => geser(-1);
+$('bawah').onclick = () => geser(1);
+
+muatData();
+</script>
+</body>
+</html>
